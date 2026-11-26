@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS clientes
     direccion   VARCHAR(150) NOT NULL,
     email       VARCHAR(100) NOT NULL,
     create_at   DATETIME     NOT NULL DEFAULT NOW(),
-    update_at  DATETIME     NULL
+    update_at   DATETIME     NULL
 ) ENGINE = INNODB;
 
 INSERT INTO clientes
@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS proveedores
     ruc          VARCHAR(11)  NOT NULL,
     direccion    VARCHAR(150) NOT NULL,
     create_at    DATETIME     NOT NULL DEFAULT NOW(),
-    update_at   DATETIME     NULL
+    update_at    DATETIME     NULL
 ) ENGINE = INNODB;
 
 INSERT INTO proveedores
@@ -60,3 +60,18 @@ VALUES
 
 SELECT * FROM clientes;
 SELECT * FROM proveedores;
+
+CREATE TABLE IF NOT EXISTS tiendas
+(
+	id            INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    ciudad        VARCHAR(100) NOT NULL,
+    direccion     VARCHAR(150) NOT NULL,
+    telefono      VARCHAR(20)  NOT NULL,
+    responsable   VARCHAR(100) NOT NULL,
+    apertura      TIME         NOT NULL,
+    cierre        TIME         NOT NULL,
+    create_at     DATETIME    NOT NULL DEFAULT NOW(),
+    update_at     DATETIME    NULL
+) ENGINE = INNODB;
+
+DESCRIBE tiendas;
